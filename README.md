@@ -12,7 +12,7 @@ docker compose up --build
 ```
 
 The first build downloads and compiles Rust dependencies. Once the server
-starts, open [localhost:5150](http://localhost:5150/) to see `Hello, World!`.
+starts, open [localhost:5150](http://localhost:5150/) to see the wedding welcome page.
 The port is bound to the local machine only.
 
 Cargo Watch polls `src/`, `config/` and `Cargo.toml` for changes and restarts
