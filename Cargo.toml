@@ -1,0 +1,37 @@
+[workspace]
+
+[package]
+name = "wedding-loco"
+version = "0.1.0"
+edition = "2021"
+publish = false
+default-run = "wedding-loco-cli"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[workspace.dependencies]
+loco-rs = { version = "1.4", default-features = false }
+
+[dependencies]
+loco-rs = { workspace = true , features = ["cli", "generators", "compression"] }
+tokio = { version = "1.45", default-features = false, features = [
+  "rt-multi-thread",
+] }
+async-trait = { version = "0.1" }
+axum = { version = "0.8" }
+
+[[bin]]
+name = "wedding-loco-cli"
+path = "src/bin/main.rs"
+required-features = []
+
+[dev-dependencies]
+# `testing-core` leaves out the HTML selector assertions (`assert_css_*`);
+# switch to `testing` to get them, at the cost of a slower first `cargo test`.
+loco-rs = { workspace = true, features = ["testing-core"] }
+
+# Dependencies build without debug info. Your own crates keep it, so
+# breakpoints and backtraces in app code work as before; this roughly halves
+# the size of target/.
+[profile.dev.package."*"]
+debug = false
