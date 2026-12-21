@@ -7,7 +7,9 @@ async fn can_get_home() {
         let res = request.get("/").await;
 
         assert_eq!(res.status_code(), 200);
-        res.assert_text("Hello, World!");
+        res.assert_header("content-type", "text/html; charset=utf-8");
+        res.assert_text_contains("Our Wedding");
+        res.assert_text_contains("RSVPs");
     })
     .await;
 }
