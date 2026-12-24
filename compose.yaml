@@ -4,6 +4,12 @@ services:
   app:
     build: .
     init: true
+    healthcheck:
+      test: ["CMD-SHELL", "test -s /data/wedding.sqlite3 && curl -fsS --max-time 3 -o /dev/null http://127.0.0.1:5150/"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 30m
     ports:
       - "127.0.0.1:5150:5150"
     volumes:
@@ -11,6 +17,18 @@ services:
       - registry:/usr/local/cargo/registry
       - git-cache:/usr/local/cargo/git
       - target:/app/target
+      - wedding-data:/data
+
+  sqlite-web:
+    image: ghcr.io/coleifer/sqlite-web@sha256:ec3c5811216fa5f7313e9f7269e1a1ca9c1f24f5f5ac3668c1f398c97afa362b
+    depends_on:
+      app:
+        condition: service_healthy
+    command: ["--read-only", "/data/wedding.sqlite3"]
+    ports:
+      - "127.0.0.1:${WEDDING_DB_VIEWER_PORT:-5151}:8080"
+    volumes:
+      # SQLite can need writable WAL coordination files even for read-only queries.
       - wedding-data:/data
 
 volumes:
