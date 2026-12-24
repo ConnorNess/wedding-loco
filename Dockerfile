@@ -5,4 +5,4 @@ RUN rustup component add rustfmt clippy \
 
 WORKDIR /app
 EXPOSE 5150
-CMD ["cargo", "watch", "--poll", "-w", "src", "-w", "config", "-w", "Cargo.toml", "-x", "loco start --binding 0.0.0.0 --port 5150"]
+CMD ["cargo", "watch", "--poll", "-w", "src", "-w", "migration", "-w", "config", "-w", "Cargo.toml", "-x", "loco start --binding 0.0.0.0 --port 5150"]

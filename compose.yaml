@@ -11,8 +11,10 @@ services:
       - registry:/usr/local/cargo/registry
       - git-cache:/usr/local/cargo/git
       - target:/app/target
+      - wedding-data:/data
 
 volumes:
   registry:
   git-cache:
   target:
+  wedding-data:
