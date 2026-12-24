@@ -1,33 +1,30 @@
 # wedding-loco
 
-A minimal Loco (Axum) development app. The only prerequisite is Docker
-with Compose and Linux containers. Rust and Cargo run inside Docker.
+## Quick start
 
-## Run
+- [ ] Start Docker with Linux containers.
+- [ ] From the repo root, run `docker compose up -d --build`.
+- [ ] Open [Wedding site](http://127.0.0.1:5150/) / [SQLite Web (read-only)](http://127.0.0.1:5151/).
 
-From the repository root, run
+## Useful commands
 
-```sh
-docker compose up --build
-```
+| Task | Command |
+| --- | --- |
+| Start app only | `docker compose up -d --build app` |
+| Check services | `docker compose ps` |
+| Follow logs | `docker compose logs -f app` |
+| Stop everything | `docker compose down` |
+| List routes | `docker compose exec app cargo loco routes` |
+| Migration help | `docker compose exec app cargo loco generate migration --help` |
+| Migration status | `docker compose exec app cargo loco db status` |
+| Apply migrations | `docker compose exec app cargo loco db migrate` |
 
-The first build downloads and compiles Rust dependencies. Once the server
-starts, open [localhost:5150](http://localhost:5150/) to see the wedding welcome page.
-The port is bound to the local machine only.
+**Avoid `docker compose down -v` unless you want to delete the database and build caches.**
 
-Cargo Watch polls `src/`, `config/` and `Cargo.toml` for changes and restarts
-the server automatically. Compose keeps downloaded crates and build output
-in named volumes between runs.
-
-## Check the app
-
-Run these commands in another terminal while the app is running.
+## Checks
 
 ```sh
 docker compose exec app cargo fmt --all -- --check
 docker compose exec app cargo clippy --locked --all-targets -- -D warnings
 docker compose exec app cargo test --locked
-docker compose exec app cargo loco routes
 ```
-
-Stop the app with `docker compose down`. This preserves the build cache.

@@ -3,5 +3,5 @@ use wedding_loco::app::App;
 
 #[tokio::main]
 async fn main() -> loco_rs::Result<()> {
-    cli::main::<App>().await
+    cli::main::<App, migration::Migrator>().await
 }

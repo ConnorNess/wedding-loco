@@ -1,4 +1,6 @@
 [workspace]
+members = ["migration"]
+default-members = ["."]
 
 [package]
 name = "wedding-loco"
@@ -13,7 +15,8 @@ default-run = "wedding-loco-cli"
 loco-rs = { version = "1.4", default-features = false }
 
 [dependencies]
-loco-rs = { workspace = true , features = ["cli", "generators", "compression"] }
+loco-rs = { workspace = true, features = ["cli", "generators", "compression", "with-db", "db-sqlite"] }
+migration = { path = "migration" }
 tokio = { version = "1.45", default-features = false, features = [
   "rt-multi-thread",
 ] }
